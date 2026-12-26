@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Free, open-source guitar learning tools for every player. Explore notes, chords, keys and practice at your own pace.">
+  <meta name="theme-color" content="#101816">
+  <title>Fretflow — Learn the neck.</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#fretboard" aria-label="Fretflow home"><span class="brand-mark" aria-hidden="true">≋</span>fretflow<span class="period">.</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#fretboard" data-nav="fretboard">Fretboard</a>
+        <a href="#chords" data-nav="chords">Chords</a>
+        <a href="#transpose" data-nav="transpose">Transpose</a>
+        <a href="#practice" data-nav="practice">Practice</a>
+      </nav>
+      <a class="github" href="https://github.com/JordonT3/fretflow-" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    </div>
+  </header>
+  <main id="main">
+    <div class="hero">
+      <div><h1 id="page-title">Learn the neck.</h1><p id="page-description">See how notes, scales and chords fit together across the guitar.</p></div>
+      <span class="free"><span></span> Free · Open source</span>
+    </div>
+    <section id="fretboard" data-page aria-labelledby="page-title">
+      <div class="panel">
+        <div class="panel-header">
+          <div><h2>Interactive fretboard</h2><p class="muted">Choose a key and scale. Tap any fret to identify the note.</p></div>
+          <button id="clear-note" class="secondary">Clear selection</button>
+        </div>
+        <div class="controls">
+          <label>Root <select id="root"></select></label>
+          <label>Scale <select id="scale"></select></label>
+          <label>Tuning <select id="tuning"></select></label>
+          <label>Frets <select id="frets"><option>12</option><option>15</option><option>22</option></select></label>
+          <label>Labels <select id="labels"><option value="notes">Notes</option><option value="degrees">Degrees</option><option value="none">Dots</option></select></label>
+          <label>Accidentals <select id="accidentals"><option value="sharps">Sharps ♯</option><option value="flats">Flats ♭</option></select></label>
+        </div>
+        <div class="legend"><span><i class="dot root"></i> Root</span><span><i class="dot in-scale"></i> Scale tone</span><span><i class="dot inactive"></i> Other note</span></div>
+        <div class="fret-scroll" tabindex="0" aria-label="Scrollable fretboard"><div id="board"></div></div>
+        <div id="selected-note" class="selection" role="status" aria-live="polite">Select a note on the fretboard to explore it.</div>
+      </div>
+      <div class="split">
+        <div class="panel"><h2 id="scale-heading">Scale notes</h2><p class="muted">The intervals that give this scale its sound.</p><div id="scale-notes" class="note-card-row"></div></div>
+        <div class="panel"><h2>Chords in this key</h2><p class="muted" id="harmony-description">Build a triad on each scale degree.</p><div id="harmony" class="harmony-grid"></div></div>
+      </div>
+    </section>
+    <section id="chords" data-page hidden aria-labelledby="page-title">
+      <div class="panel"><div class="panel-header"><div><h2>Chord explorer</h2><p class="muted">Find chord tones and practical standard-tuning fingerings.</p></div><span class="tag">E A D G B E</span></div>
+      <div class="controls"><label>Root <select id="chord-root"></select></label><label>Quality <select id="chord-quality"></select></label><label>Accidentals <select id="chord-accidentals"><option value="sharps">Sharps ♯</option><option value="flats">Flats ♭</option></select></label></div>
+      <h3 id="chord-name"></h3><div id="chord-tones" class="note-card-row"></div>
+      <div id="voicings" class="voicing-grid"></div>
+      <p class="muted">O = open string, × = muted string. Frets run from the low E string on the left to the high E string on the right. Dots show fretted positions, not finger assignments. Seventh chords may omit the fifth.</p></div>
+    </section>
+    <section id="transpose" data-page hidden aria-labelledby="page-title">
+      <div class="panel"><h2>Chord transposition</h2><p class="muted">Enter chord symbols separated by spaces, lines or bars. Change the key without rewriting each chord.</p>
+      <div class="controls"><label>Original key <select id="from-key"></select></label><label>Target key <select id="to-key"></select></label><label>Output spelling <select id="transpose-spelling"><option value="auto">Auto</option><option value="sharps">Sharps ♯</option><option value="flats">Flats ♭</option></select></label></div>
+      <div class="editor-grid"><label>Original chords<textarea id="progression" rows="8" spellcheck="false">[Verse]
+G | Em7 | Cadd9 | D/F#
+
+[Chorus]
+C | G | D | Em</textarea></label><label>Transposed chords<textarea id="transposed" rows="8" readonly spellcheck="false"></textarea></label></div>
+      <div class="panel-footer"><span id="transpose-info" class="muted" role="status"></span><div class="button-row"><button id="copy" class="primary">Copy chords</button><button id="download" class="secondary">Save text</button></div></div>
+      <p class="muted small">Supports common chord extensions, slash bass notes, sharps, flats and bracketed chord symbols. Enter chords only; unrecognized tokens remain unchanged.</p></div>
+      <div class="panel"><h2>Capo helper</h2><p class="muted">Choose the desired sounding key and capo fret to find the correct chord-shape key.</p><div class="controls"><label>Sounding key <select id="capo-key"></select></label><label>Capo fret <select id="capo-fret"></select></label><label>Chord spelling <select id="capo-spelling"><option value="sharps">Sharps ♯</option><option value="flats">Flats ♭</option></select></label></div><div class="selection" id="capo-output" role="status"></div></div>
+    </section>
+    <section id="practice" data-page hidden aria-labelledby="page-title">
+      <div class="split practice-split">
+        <div class="panel"><h2>Find the note</h2><p class="muted">Test your fretboard memory in standard tuning.</p><div class="controls"><label>Fret range <select id="quiz-range"><option value="5">0–5</option><option value="12" selected>0–12</option><option value="22">0–22</option></select></label></div><div class="quiz-question" id="question"></div><div class="answer-grid" id="answers"></div><div id="feedback" role="status" aria-live="polite" class="selection">Choose the correct note.</div><div class="panel-footer"><span id="score" class="muted">0 correct · 0 answered</span><button class="secondary" id="next-question">Next question →</button></div></div>
+        <div class="panel"><h2>Metronome</h2><p class="muted">Build timing with a steady click and a visual beat.</p><div class="tempo"><span id="tempo-value">90</span><span>BPM</span></div><label class="slider-label" for="tempo">Tempo</label><input id="tempo" type="range" min="40" max="220" value="90" step="1"><div class="controls"><label>Beats per bar <select id="beats"><option>2</option><option>3</option><option selected>4</option><option>6</option></select></label><label>Sound <select id="click-sound"><option value="on">On</option><option value="off">Off</option></select></label></div><div id="beat-lights" class="beat-lights" aria-hidden="true"></div><button id="metronome-start" class="primary wide" aria-pressed="false">Start metronome</button></div>
+      </div>
+      <div class="panel"><h2>Practice log</h2><p class="muted">Track your practice locally on this device, without creating an account.</p><form id="practice-form" class="controls"><label>Focus <input id="focus" maxlength="80" placeholder="e.g. Barre chords" required></label><label>Minutes <input id="minutes" type="number" min="1" max="600" value="15" required></label><button class="primary" type="submit">Log session</button></form><div id="log-summary" class="selection" role="status"></div><ul id="practice-log"></ul></div>
+    </section>
+  </main>
+  <footer><span>Fretflow · Made for every guitarist.</span><a href="https://github.com/JordonT3/fretflow-/issues" target="_blank" rel="noopener noreferrer">Suggest an improvement ↗</a></footer>
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
