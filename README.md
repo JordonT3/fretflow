@@ -18,8 +18,8 @@ Fretflow brings fretboard exploration, chord learning, transposition, and focuse
 Requires a modern browser and Python 3. There are no runtime dependencies.
 
 ```sh
-git clone https://github.com/JordonT3/fretflow-.git
-cd fretflow-
+git clone https://github.com/JordonT3/fretflow.git
+cd fretflow
 npm start
 ```
 
